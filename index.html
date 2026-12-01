@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Lumina Connect — message Lumina directly.">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Lumina Connect</title>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand-mark">L</div>
+      <div class="brand-copy"><strong>Lumina Connect</strong><small>We're here to help</small></div>
+      <button id="signoutBtn" class="text-button hidden" type="button">Sign out</button>
+    </header>
+
+    <section id="welcome" class="welcome panel">
+      <div class="hero-icon">✉</div>
+      <h1>Message Lumina</h1>
+      <p>Ask a question, follow up on an order, or send us a message. We’ll reply here.</p>
+      <button id="customerBtn" class="primary full" type="button">Continue as customer</button>
+      <button id="showAdminBtn" class="secondary full" type="button">Admin sign in</button>
+      <p class="fine">Internet connection required. No SMS or OTP needed.</p>
+    </section>
+
+    <section id="adminLogin" class="panel hidden">
+      <button id="backBtn" class="back-button" type="button">← Back</button>
+      <h1>Admin sign in</h1>
+      <p class="muted">For Lumina staff only.</p>
+      <form id="adminForm">
+        <label>Email<input id="adminEmail" type="email" autocomplete="username" required></label>
+        <label>Password<input id="adminPassword" type="password" autocomplete="current-password" required></label>
+        <button class="primary full" type="submit">Sign in</button>
+      </form>
+      <p id="loginError" class="error" role="alert"></p>
+    </section>
+
+    <section id="customerApp" class="chat-layout hidden">
+      <div class="chat-heading">
+        <div><span class="online-dot"></span><strong>Lumina Support</strong><small>Replies appear here</small></div>
+        <span id="customerCode" class="code-pill"></span>
+      </div>
+      <div id="customerMessages" class="messages" aria-live="polite">
+        <div class="empty-state">Loading your conversation…</div>
+      </div>
+      <form id="customerSendForm" class="composer">
+        <input id="customerMessage" maxlength="3000" placeholder="Write a message…" autocomplete="off" required>
+        <button class="send-button" type="submit" aria-label="Send message">➤</button>
+      </form>
+    </section>
+
+    <section id="adminApp" class="admin-layout hidden">
+      <aside class="inbox">
+        <div class="inbox-title"><h2>Inbox</h2><span id="inboxCount" class="count-pill">0</span></div>
+        <div id="conversationList" class="conversation-list"><div class="empty-state">Loading inbox…</div></div>
+      </aside>
+      <section class="admin-chat">
+        <div id="adminChatHeading" class="admin-chat-heading">Select a conversation</div>
+        <div id="adminMessages" class="messages"><div class="empty-state">Choose a customer to view messages.</div></div>
+        <form id="adminSendForm" class="composer hidden">
+          <input id="adminMessage" maxlength="3000" placeholder="Reply to customer…" autocomplete="off" required>
+          <button class="send-button" type="submit" aria-label="Send reply">➤</button>
+        </form>
+      </section>
+    </section>
+    <div id="status" class="status" role="status"></div>
+    <footer>© <span id="year"></span> Lumina Connect</footer>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
