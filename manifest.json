@@ -1,8 +1,8 @@
 
 {
-  "name": "eZBai Lumina - Taguibo",
-  "short_name": "eZBai Lumina",
-  "description": "Message eZBai Lumina - Taguibo directly",
+  "name": "eZBai - Lumina Taguibo",
+  "short_name": "eZBai",
+  "description": "Message eZBai - Lumina Taguibo directly",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
