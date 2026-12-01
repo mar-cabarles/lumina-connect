@@ -1,83 +1,193 @@
+
 <!doctype html>
 <html lang="en">
-
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Lumina Connect — message Lumina directly.">
+  <meta name="description" content="eZBai - Message Lumina - Taguibo directly.">
 
   <link rel="icon" type="image/png" sizes="512x512" href="./icon.png">
   <link rel="apple-touch-icon" href="./icon.png">
   <link rel="manifest" href="./manifest.json">
-
   <link rel="stylesheet" href="./styles.css">
+
   <title>eZBai | Lumina - Taguibo</title>
 </head>
 
 <body>
   <main class="shell">
+
     <header class="topbar">
       <div class="brand-mark">eZ</div>
-<div class="brand-copy">
-  <strong>eZBai</strong>
-  <small>Lumina - Taguibo</small>
-</div>
-      <button id="signoutBtn" class="text-button hidden" type="button">Sign out</button>
+      <div class="brand-copy">
+        <strong>eZBai</strong>
+        <small>Lumina - Taguibo</small>
+      </div>
+      <button id="signoutBtn" class="text-button hidden" type="button">
+        Sign out
+      </button>
     </header>
 
+    <!-- Welcome -->
     <section id="welcome" class="welcome panel">
       <div class="hero-icon">✉</div>
       <h1>Message eZBai</h1>
-      <p>Ask a question, follow up on an order, or send us a message. We’ll reply here.</p>
-      <button id="customerBtn" class="primary full" type="button">Continue as customer</button>
-      <button id="showAdminBtn" class="secondary full" type="button">Admin sign in</button>
-      <p class="fine">Internet connection required. No SMS or OTP needed.</p>
+      <p>Ask a question, follow up on an order, or send us a message. We'll reply here.</p>
+
+      <button id="phoneLoginBtn" class="primary full" type="button">
+        Continue with phone number
+      </button>
+
+      <button id="messengerLoginBtn" class="secondary full" type="button">
+        Continue with Messenger
+      </button>
+
+      <button id="showAdminBtn" class="secondary full" type="button">
+        Admin sign in
+      </button>
+
+      <p class="fine">
+        No password or OTP required. Your conversation is saved on this device.
+      </p>
     </section>
 
+    <!-- Customer identifier -->
+    <section id="customerAccess" class="panel hidden">
+      <button id="accessBackBtn" class="back-button" type="button">
+        ← Back
+      </button>
+
+      <h1 id="accessTitle">Continue with phone number</h1>
+      <p id="accessDescription" class="muted">
+        Enter your mobile number to continue.
+      </p>
+
+      <form id="customerAccessForm">
+        <label id="identifierLabel" for="customerIdentifier">
+          Phone number
+          <input
+            id="customerIdentifier"
+            type="tel"
+            maxlength="100"
+            placeholder="09XXXXXXXXX"
+            autocomplete="tel"
+            required
+          >
+        </label>
+
+        <button id="customerAccessSubmit" class="primary full" type="submit">
+          Continue
+        </button>
+      </form>
+
+      <p id="accessError" class="error" role="alert"></p>
+
+      <p class="fine">
+        If your account is already registered on another device, please contact eZBai for assistance.
+      </p>
+    </section>
+
+    <!-- Admin login -->
     <section id="adminLogin" class="panel hidden">
-      <button id="backBtn" class="back-button" type="button">← Back</button>
+      <button id="backBtn" class="back-button" type="button">
+        ← Back
+      </button>
+
       <h1>Admin sign in</h1>
       <p class="muted">For Lumina staff only.</p>
+
       <form id="adminForm">
-        <label>Email<input id="adminEmail" type="email" autocomplete="username" required></label>
-        <label>Password<input id="adminPassword" type="password" autocomplete="current-password" required></label>
+        <label>
+          Email
+          <input id="adminEmail" type="email" autocomplete="username" required>
+        </label>
+
+        <label>
+          Password
+          <input id="adminPassword" type="password" autocomplete="current-password" required>
+        </label>
+
         <button class="primary full" type="submit">Sign in</button>
       </form>
+
       <p id="loginError" class="error" role="alert"></p>
     </section>
 
+    <!-- Customer chat -->
     <section id="customerApp" class="chat-layout hidden">
       <div class="chat-heading">
-        <div><span class="online-dot"></span><strong>Lumina Support</strong><small>Replies appear here</small></div>
+        <div>
+          <span class="online-dot"></span>
+          <strong>Lumina Support</strong>
+          <small>Replies appear here</small>
+        </div>
         <span id="customerCode" class="code-pill"></span>
       </div>
+
       <div id="customerMessages" class="messages" aria-live="polite">
         <div class="empty-state">Loading your conversation…</div>
       </div>
+
       <form id="customerSendForm" class="composer">
-        <input id="customerMessage" maxlength="3000" placeholder="Write a message…" autocomplete="off" required>
-        <button class="send-button" type="submit" aria-label="Send message">➤</button>
+        <input
+          id="customerMessage"
+          maxlength="3000"
+          placeholder="Write a message…"
+          autocomplete="off"
+          required
+        >
+        <button class="send-button" type="submit" aria-label="Send message">
+          ➤
+        </button>
       </form>
     </section>
 
+    <!-- Admin inbox -->
     <section id="adminApp" class="admin-layout hidden">
       <aside class="inbox">
-        <div class="inbox-title"><h2>Inbox</h2><span id="inboxCount" class="count-pill">0</span></div>
-        <div id="conversationList" class="conversation-list"><div class="empty-state">Loading inbox…</div></div>
+        <div class="inbox-title">
+          <h2>Inbox</h2>
+          <span id="inboxCount" class="count-pill">0</span>
+        </div>
+
+        <div id="conversationList" class="conversation-list">
+          <div class="empty-state">Loading inbox…</div>
+        </div>
       </aside>
+
       <section class="admin-chat">
-        <div id="adminChatHeading" class="admin-chat-heading">Select a conversation</div>
-        <div id="adminMessages" class="messages"><div class="empty-state">Choose a customer to view messages.</div></div>
+        <div id="adminChatHeading" class="admin-chat-heading">
+          Select a conversation
+        </div>
+
+        <div id="adminMessages" class="messages">
+          <div class="empty-state">Choose a customer to view messages.</div>
+        </div>
+
         <form id="adminSendForm" class="composer hidden">
-          <input id="adminMessage" maxlength="3000" placeholder="Reply to customer…" autocomplete="off" required>
-          <button class="send-button" type="submit" aria-label="Send reply">➤</button>
+          <input
+            id="adminMessage"
+            maxlength="3000"
+            placeholder="Reply to customer…"
+            autocomplete="off"
+            required
+          >
+          <button class="send-button" type="submit" aria-label="Send reply">
+            ➤
+          </button>
         </form>
       </section>
     </section>
+
     <div id="status" class="status" role="status"></div>
-    <footer>© <span id="year"></span> eZBai - Lumina Taguibo</footer>
+
+    <footer>
+      © <span id="year"></span> eZBai - Lumina Taguibo
+    </footer>
+
   </main>
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./app.js"></script>
 </body>
