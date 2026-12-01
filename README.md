@@ -1,4 +1,4 @@
-# Lumina Connect — starter app
+# eZBai Lumina - Taguibo
 
 A mobile-first PWA starter connected to the existing Supabase project.
 
