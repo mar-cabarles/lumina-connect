@@ -1,7 +1,8 @@
+
 {
-  "name": "Lumina Connect",
-  "short_name": "Lumina",
-  "description": "Message Lumina directly",
+  "name": "eZBai Lumina - Taguibo",
+  "short_name": "eZBai Lumina",
+  "description": "Message eZBai Lumina - Taguibo directly",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
