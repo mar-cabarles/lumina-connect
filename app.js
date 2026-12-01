@@ -26,7 +26,7 @@
   function renderMessages(target, rows, ownId) {
     target.innerHTML = "";
     if (!rows.length) {
-      target.innerHTML = '<div class="empty-state">No messages yet. Send Lumina a message to get started.</div>';
+      target.innerHTML = '<div class="empty-state">No messages yet. Send eZBai a message to get started.</div>';
       return;
     }
     rows.forEach(m => {
@@ -44,7 +44,7 @@
   }
   function subscribe(table, callback) {
     if (realtimeChannel) db.removeChannel(realtimeChannel);
-    realtimeChannel = db.channel("lumina-live-" + currentUser.id)
+    realtimeChannel = db.channel("eZbai-live-" + currentUser.id)
       .on("postgres_changes",{event:"*",schema:"public",table},callback)
       .subscribe();
   }
